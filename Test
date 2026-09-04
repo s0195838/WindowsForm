@@ -1,215 +1,96 @@
 using System;
-using System.Drawing;
 using System.Windows.Forms;
 
-namespace AutoCalculator
+namespace AutoSimulator
 {
-    public class MainForm : Form
+    public partial class Form1 : Form
     {
-        TextBox txtName, txtYear, txtMileage, txtPrice;
-        ComboBox cmbBrand, cmbBody, cmbTransmission;
-        ListBox lstResults;
-        Button btnAdd, btnDelete, btnClear;
-
-        public MainForm()
+        public Form1()
         {
-            Text = "Учебный автосимулятор";
-            Size = new Size(850, 520);
-            StartPosition = FormStartPosition.CenterScreen;
+            InitializeComponent();
 
-            BuildInterface();
-        }
-
-        void BuildInterface()
-        {
-            var input = new GroupBox
-            {
-                Text = "Данные автомобиля",
-                Location = new Point(15, 15),
-                Size = new Size(370, 400)
-            };
-
-            Controls.Add(input);
-
-            int y = 30;
-
-            txtName = AddTextBox(input, "Название", ref y);
-
-            cmbBrand = AddComboBox(
-                input,
-                "Марка",
-                new[] { "Toyota", "Ford", "BMW", "Lada", "Kia", "Audi" },
-                ref y
-            );
-
-            cmbBody = AddComboBox(
-                input,
-                "Тип кузова",
-                new[] { "Седан", "Хэтчбек", "Универсал", "Кроссовер", "Внедорожник" },
-                ref y
-            );
-
-            cmbTransmission = AddComboBox(
-                input,
-                "Коробка",
-                new[] { "МКПП", "АКПП", "Робот", "Вариатор" },
-                ref y
-            );
-
-            txtYear = AddTextBox(input, "Год выпуска", ref y);
-            txtMileage = AddTextBox(input, "Пробег, км", ref y);
-            txtPrice = AddTextBox(input, "Цена, руб.", ref y);
-
-            btnAdd = new Button
-            {
-                Text = "Добавить результат",
-                Location = new Point(20, 350),
-                Width = 150
-            };
-
-            btnDelete = new Button
-            {
-                Text = "Удалить выбранное",
-                Location = new Point(180, 350),
-                Width = 150
-            };
-
-            input.Controls.Add(btnAdd);
-            input.Controls.Add(btnDelete);
-
-            btnAdd.Click += btnAdd_Click;
-            btnDelete.Click += btnDelete_Click;
-
-            lstResults = new ListBox
-            {
-                Location = new Point(405, 35),
-                Size = new Size(410, 300),
-                HorizontalScrollbar = true
-            };
-
-            Controls.Add(lstResults);
-
-            btnClear = new Button
-            {
-                Text = "Очистить поле",
-                Location = new Point(405, 350),
-                Width = 130
-            };
-
-            btnClear.Click += (s, e) => ClearForm();
-
-            Controls.Add(btnClear);
-        }
-
-        TextBox AddTextBox(Control parent, string caption, ref int y)
-        {
-            parent.Controls.Add(new Label
-            {
-                Text = caption,
-                Location = new Point(15, y + 4),
-                AutoSize = true
+            cmbBrand.Items.AddRange(new string[] 
+            { 
+                "Toyota", "Ford", "BMW", "Lada" 
             });
 
-            var box = new TextBox
-            {
-                Location = new Point(130, y),
-                Width = 210
-            };
-
-            parent.Controls.Add(box);
-
-            y += 42;
-
-            return box;
-        }
-
-        ComboBox AddComboBox(
-            Control parent,
-            string caption,
-            string[] values,
-            ref int y)
-        {
-            parent.Controls.Add(new Label
-            {
-                Text = caption,
-                Location = new Point(15, y + 4),
-                AutoSize = true
+            cmbBody.Items.AddRange(new string[] 
+            { 
+                "Седан", "Хэтчбек", "Универсал", "Кроссовер" 
             });
 
-            var box = new ComboBox
-            {
-                Location = new Point(130, y),
-                Width = 210,
-                DropDownStyle = ComboBoxStyle.DropDownList
-            };
+            cmbTransmission.Items.AddRange(new string[] 
+            { 
+                "МКПП", "АКПП", "Робот", "Вариатор" 
+            });
 
-            box.Items.AddRange(values);
-            box.SelectedIndex = 0;
-
-            parent.Controls.Add(box);
-
-            y += 42;
-
-            return box;
+            cmbBrand.SelectedIndex = 0;
+            cmbBody.SelectedIndex = 0;
+            cmbTransmission.SelectedIndex = 0;
         }
 
-        void btnAdd_Click(object sender, EventArgs e)
+        private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtName.Text) ||
-                string.IsNullOrWhiteSpace(txtYear.Text) ||
-                string.IsNullOrWhiteSpace(txtMileage.Text) ||
-                string.IsNullOrWhiteSpace(txtPrice.Text))
+            if (txtName.Text == "" ||
+                txtYear.Text == "" ||
+                txtMileage.Text == "" ||
+                txtPrice.Text == "")
             {
-                MessageBox.Show(
-                    "Заполните все поля",
-                    "Ошибка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
-
+                MessageBox.Show("Заполните все поля");
                 return;
             }
 
-            if (!int.TryParse(txtYear.Text, out int year) ||
-                !int.TryParse(txtMileage.Text, out int mileage) ||
-                !decimal.TryParse(txtPrice.Text, out decimal price))
-            {
-                MessageBox.Show(
-                    "Год, пробег и цена должны быть числами",
-                    "Ошибка",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
+            int year;
+            int mileage;
+            decimal price;
 
+            if (!int.TryParse(txtYear.Text, out year) ||
+                !int.TryParse(txtMileage.Text, out mileage) ||
+                !decimal.TryParse(txtPrice.Text, out price))
+            {
+                MessageBox.Show("Год, пробег и цена должны быть числами");
+                return;
+            }
+
+            if (year < 1900 || 
+                year > DateTime.Now.Year || 
+                mileage < 0 || 
+                price < 0)
+            {
+                MessageBox.Show("Проверьте год, пробег и цену");
                 return;
             }
 
             lstResults.Items.Add(
-                $"{txtName.Text} | " +
-                $"{cmbBrand.Text} | " +
-                $"{cmbBody.Text} | " +
-                $"{cmbTransmission.Text} | " +
-                $"{year} г. | " +
-                $"{mileage} км | " +
-                $"{price:N0} руб."
+                txtName.Text + " | " +
+                cmbBrand.Text + " | " +
+                cmbBody.Text + " | " +
+                cmbTransmission.Text + " | " +
+                year + " г. | " +
+                mileage + " км | " +
+                price + " руб."
             );
 
-            ClearForm();
+            ClearFields();
         }
 
-        void btnDelete_Click(object sender, EventArgs e)
+        private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (lstResults.SelectedIndex < 0)
+            if (lstResults.SelectedIndex == -1)
             {
-                MessageBox.Show("Выберите запись для удаления");
-
+                MessageBox.Show("Выберите запись");
                 return;
             }
 
             lstResults.Items.RemoveAt(lstResults.SelectedIndex);
         }
 
-        void ClearForm()
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            ClearFields();
+        }
+
+        private void ClearFields()
         {
             txtName.Clear();
             txtYear.Clear();
@@ -219,17 +100,6 @@ namespace AutoCalculator
             cmbBrand.SelectedIndex = 0;
             cmbBody.SelectedIndex = 0;
             cmbTransmission.SelectedIndex = 0;
-
-            txtName.Focus();
-        }
-
-        [STAThread]
-        static void Main()
-        {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-
-            Application.Run(new MainForm());
         }
     }
 }
