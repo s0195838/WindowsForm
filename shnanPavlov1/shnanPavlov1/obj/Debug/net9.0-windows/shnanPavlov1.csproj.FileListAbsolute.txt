@@ -1,0 +1,16 @@
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\bin\Debug\net9.0-windows\shnanPavlov1.exe
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\bin\Debug\net9.0-windows\shnanPavlov1.deps.json
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\bin\Debug\net9.0-windows\shnanPavlov1.runtimeconfig.json
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\bin\Debug\net9.0-windows\shnanPavlov1.dll
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\bin\Debug\net9.0-windows\shnanPavlov1.pdb
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.AssemblyInfoInputs.cache
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.AssemblyInfo.cs
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.csproj.CoreCompileInputs.cache
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.dll
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\refint\shnanPavlov1.dll
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.pdb
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.genruntimeconfig.cache
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\ref\shnanPavlov1.dll
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.Form1.resources
+C:\Users\Ryzen\source\repos\shnanPavlov1\shnanPavlov1\obj\Debug\net9.0-windows\shnanPavlov1.csproj.GenerateResource.cache
